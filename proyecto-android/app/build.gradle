@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    signingConfigs {
+        debug {
+            storeFile file("../apk-build/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    namespace 'com.consola.pruebawebview'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.consola.pruebawebview'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    lint { abortOnError false }
+}
+dependencies {
+    implementation 'io.github.jonanorman.android.webviewup:core:0.1.0'
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
